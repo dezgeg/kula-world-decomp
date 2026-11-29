@@ -47,6 +47,8 @@ extern void SetLightEffectColor(int param_1, int param_2);
 extern void SetLightEffectToBeDisabled(int param_1);
 
 extern int cameraIndex;
+extern int twoPlayer1BallModel[];
+extern int selectedBallIndex;
 extern int curWorld;
 extern int displayHeight;
 extern int displayWidth;
@@ -182,6 +184,21 @@ void CreateEnemyDispList(MATRIX *matrix, int z, int modelId, void* const0_arg4, 
         return;
     z >>= 6;
 
+#if VER_JP
+    if (blockX >= 0 && blockX < 34 &&
+            blockY >= 0 && blockY < 34 &&
+            blockZ >= 0 && blockZ < 34 &&
+            CUBE_INDEX_AT(blockX, blockY, blockZ) != -1) {
+        q = (Quad*)cubeStates[CUBE_INDEX_AT(blockX, blockY, blockZ) * 16 + dir];
+        if (q != (Quad*)-1) {
+            shadowDepth = q->otagIndex;
+        } else {
+            shadowDepth = -1;
+        }
+    } else {
+        shadowDepth = -1;
+    }
+#else
     if (blockX >= 0 && blockX < 34 &&
         blockY >= 0 && blockY < 34 &&
         blockZ >= 0 && blockZ < 34 &&
@@ -191,6 +208,7 @@ void CreateEnemyDispList(MATRIX *matrix, int z, int modelId, void* const0_arg4, 
     } else {
         shadowDepth = -1;
     }
+#endif
 
     if (otherBlockX >= 0 && otherBlockX < 34 &&
         otherBlockY >= 0 && otherBlockY < 34 &&
@@ -300,6 +318,21 @@ void CreatePlayerDispList(MATRIX *matrix, int z, int modelId, int const0_arg4, i
     }
     z >>= 6;
 
+#if VER_JP
+    if (blockX >= 0 && blockX < 34 &&
+            blockY >= 0 && blockY < 34 &&
+            blockZ >= 0 && blockZ < 34 &&
+            CUBE_INDEX_AT(blockX, blockY, blockZ) != -1) {
+        q = (Quad*)cubeStates[CUBE_INDEX_AT(blockX, blockY, blockZ) * 16 + dir];
+        if (q != (Quad*)-1) {
+            shadowDepth = q->otagIndex;
+        } else {
+            shadowDepth = -1;
+        }
+    } else {
+        shadowDepth = -1;
+    }
+#else
     if (blockX >= 0 && blockX < 34 &&
         blockY >= 0 && blockY < 34 &&
         blockZ >= 0 && blockZ < 34 &&
@@ -309,6 +342,7 @@ void CreatePlayerDispList(MATRIX *matrix, int z, int modelId, int const0_arg4, i
     } else {
         shadowDepth = -1;
     }
+#endif
 
     if (otherBlockX >= 0 && otherBlockX < 34 &&
         otherBlockY >= 0 && otherBlockY < 34 &&
@@ -456,11 +490,19 @@ void CreateItemDispList(MATRIX* m, int z, int entityIndex, int dirIndexInBlock) 
     cubeIndex = CUBE_INDEX_AT(e[0], e[1], e[2]);
     e = entBase + dirIndexInBlock * 16;
     quad = cubeStates[cubeIndex * 16 + dirIndexInBlock];
+#if VER_JP
+    if (specialLevelType == 1) {
+        colorPtr = (int*)((char*)tgi + (dirIndexInBlock[tgi->sideBrightness] * 12 + 156));
+    } else {
+        colorPtr = (int*)((char*)tgi + (dirIndexInBlock[tgi->sideBrightness] * 12 + 24));
+    }
+#else
     if (specialLevelType == 1) {
         colorPtr = (int*)((char*)tgi + (tgi->sideBrightness[dirIndexInBlock] * 12 + 156));
     } else {
         colorPtr = (int*)((char*)tgi + (tgi->sideBrightness[dirIndexInBlock] * 12 + 24));
     }
+#endif
     colorR = colorPtr[0];
     colorG = colorPtr[1];
     colorB = colorPtr[2];
