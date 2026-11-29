@@ -801,6 +801,16 @@ int MainGameLoop(void) {
             if (specialLevelType == 2) {
                 drawFruitWidgets = 0;
             }
+            if (VER_JP && isPaused == 1 && curMenu == 3) {
+                drawHourglassWidget = 0;
+                drawTimerPausedWidget = 0;
+                drawKeyWidget = 0;
+                drawScoreWidget = 0;
+                drawFruitWidgets = 0;
+                drawBonusWidget = 0;
+                drawTimeAttackWidgets = 0;
+                drawCopycatWidgets = 0;
+            }
         }
         if (gameMode == 1 && gameState != 0) {
             if (!isPaused && levelEndReason == 0) {

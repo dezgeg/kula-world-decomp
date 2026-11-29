@@ -851,6 +851,36 @@ void HandlePlayerButtons(Player* player) {
         }
         player->movementVelocity = 0;
     }
+
+#if VER_JP
+    if (player->surroundingBlocks[0][2][1] < 0 &&
+        player->surroundingBlocks[0][1][0] < 0 &&
+        player->surroundingBlocks[0][1][2] < 0 &&
+        player->startTurningTo != 0) {
+
+        suppressPadUp = 1;
+        savedUnk60 = player->rollingForward;
+        savedPadUp = padUp;
+        padUp = 0;
+        player->rollingForward = 0;
+    } else if (suppressPadUp == 1) {
+        player->rollingForward |= savedUnk60;
+        padUp = savedPadUp;
+        suppressPadUp = 0;
+    }
+
+    if (player->surroundingBlocks[1][2][1] >= -1 && player->startTurningTo != 0) {
+        suppressPadUp2 = 1;
+        savedUnk60 = player->rollingForward;
+        savedPadUp = padUp;
+        padUp = 0;
+        player->rollingForward = 0;
+    } else if (suppressPadUp2 == 1) {
+        player->rollingForward |= savedUnk60;
+        padUp = savedPadUp;
+        suppressPadUp2 = 0;
+    }
+#endif
 }
 #undef copycatMove
 #undef turnDelayFrames

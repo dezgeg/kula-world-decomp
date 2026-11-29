@@ -108,15 +108,23 @@ void HandleCheats(void) {
 
     if (cheatState[0].activated == 1) {
         cheatState[0].activated = 0;
+#if VER_JP
+        cheated = 1;
+        finalUnlocked = 1;
+#else
         if (cheatState[0].toggled == 1) {
             TweakSkyboxColors(0x787878);
         } else {
             TweakSkyboxColors(0x808080);
         }
+#endif
     }
-
     if (cheatState[1].activated == 1) {
         cheatState[1].activated = 0;
+#if VER_JP
+        cheated = 1;
+        SetInvulnerable();
+#else
         if (specialLevelType == 2) {
             if (cheatState[1].toggled == 1) {
                 SetupDisplay(0, 0, 0, 0, 0, 0);
@@ -124,34 +132,51 @@ void HandleCheats(void) {
                 SetupDisplay(1, 0, 0, 0, 0, 0);
             }
         }
+#endif
     }
     if (cheatState[2].activated == 1) {
         cheatState[2].activated = 0;
+#if VER_JP
+        cheatPendingAction = 1;
+#else
         if (cheatState[2].toggled == 1) {
             EnableLethargy(1);
         } else {
             EnableLethargy(0);
         }
+#endif
     }
     if (cheatState[3].activated == 1) {
         cheatState[3].activated = 0;
+#if VER_JP
+        cheatPendingAction = 2;
+#else
         if (sioCheatActivated == 0) {
             sioCheatActivated = 1;
             AddSIO(9600);
         }
+#endif
     }
     if (cheatState[4].activated == 1) {
         cheatState[4].activated = 0;
+#if VER_JP
+        cheatPendingAction = 3;
+#else
         cheated = 1;
         levelEndReason = LEVEL_END_HIDDEN_EXIT;
+#endif
     }
     if (cheatState[5].activated == 1) {
         cheatState[5].activated = 0;
-        if (cheatState[5].preventActivation == 0) {
+#if VER_JP
+        cheatPendingAction = 4;
+#else
+        if (!cheatState[5].preventActivation) {
             cheatState[5].preventActivation = 1;
             cheated = 1;
-            levelScore = levelScore + 30000;
+            levelScore += 30000;
         }
+#endif
     }
     if (cheatState[6].activated == 1) {
         cheatState[6].activated = 0;

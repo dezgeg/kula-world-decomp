@@ -1,8 +1,13 @@
 #include "common.h"
 #include <libmcrd.h>
 
-extern void ShowMemCardFullScreenText(char* str);
 extern void SndSetMusicVolume(void);
+
+#if VER_JP
+extern void ShowMemCardFullScreenText(int str);
+#else
+extern void ShowMemCardFullScreenText(char* str);
+#endif
 
 extern char SAVE_FILENAME[32];
 extern char* SAVE_ICON_TIM_PTR;
@@ -143,7 +148,11 @@ void FormatMemcard(void) {
     MemCardAccept(0);
     MemCardSync(0, &mcCmd, &tempMcResult);
     if (tempMcResult == McErrNotFormat) {
+#if VER_JP
+        ShowMemCardFullScreenText(JP_MEMCARD_GFX_FORMATTING);
+#else
         ShowMemCardFullScreenText("FORMATTING MEMORY CARD\n\nPLEASE WAIT\n");
+#endif
         tempMcResult = MemCardFormat(0);
     }
 #if VER_JP
@@ -286,6 +295,14 @@ int SaveMemCard(uint slot) {
             memCardData.saveslots[slot].fruits = numFruits;
             memCardData.saveslots[slot].isFinal = isFinal;
             memCardData.saveslots[slot].gameMode = gameMode;
+#if VER_JP
+            memCardData.saveslots[slot].selectedBallIndex = selectedBallIndex;
+            memCardData.saveslots[slot].unlockedBallCount = unlockedBallCount;
+            CustomBallGetColors(memCardData.saveslots[slot].customBallColors);
+            memCardData.saveslots[slot].finalUnlocked = finalUnlocked;
+            memCardData.saveslots[slot].highestLevelReached = highestLevelReached;
+            CalcMemCardChecksum();
+#endif
         }
         ret = MemCardCreateFile(0, SAVE_FILENAME, 1);
         if (ret == 0 || ret == McErrAlreadyExist) {

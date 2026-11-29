@@ -184,6 +184,7 @@ void CreateEnemyDispList(MATRIX *matrix, int z, int modelId, void* const0_arg4, 
         return;
     z >>= 6;
 
+    // HACK find way to match both compilers
 #if VER_JP
     if (blockX >= 0 && blockX < 34 &&
             blockY >= 0 && blockY < 34 &&
@@ -318,6 +319,7 @@ void CreatePlayerDispList(MATRIX *matrix, int z, int modelId, int const0_arg4, i
     }
     z >>= 6;
 
+    // HACK find way to match both compilers
 #if VER_JP
     if (blockX >= 0 && blockX < 34 &&
             blockY >= 0 && blockY < 34 &&
@@ -490,6 +492,7 @@ void CreateItemDispList(MATRIX* m, int z, int entityIndex, int dirIndexInBlock) 
     cubeIndex = CUBE_INDEX_AT(e[0], e[1], e[2]);
     e = entBase + dirIndexInBlock * 16;
     quad = cubeStates[cubeIndex * 16 + dirIndexInBlock];
+    // HACK find way to match both compilers
 #if VER_JP
     if (specialLevelType == 1) {
         colorPtr = (int*)((char*)tgi + (dirIndexInBlock[tgi->sideBrightness] * 12 + 156));
