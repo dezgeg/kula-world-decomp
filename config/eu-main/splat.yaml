@@ -53,7 +53,6 @@ segments:
       - [0x00844, .rodata, render1]
       - [0x00870, pad, rodata_00870] # hack
       - [0x00874, .rodata, render2]
-      - [0x008d4, .rodata, render3]
       - [0x00934, .rodata, player_movement]
       - [0x00958, .rodata, level_update]
       - [0x00988, .rodata, level_update2]
@@ -96,7 +95,6 @@ segments:
       - [0x154a8, c, level_init]
       - [0x1a27c, c, render1]
       - [0x1c2ec, c, render2]
-      - [0x1d9ec, c, render3]
       - [0x1f330, c, player_movement]
       - [0x22818, c, level_update]
       - [0x255dc, c, level_update2]
@@ -410,7 +408,6 @@ segments:
       - [0x923dc, .sdata, hud]
       - [0x924ac, .sdata, level_init]
       - [0x92558, .sdata, render2]
-      - [0x925d0, .sdata, render3]
       - [0x925d8, .sdata, player_movement]
       - [0x925e4, .sdata, level_update]
       - [0x925f4, .sdata, level_update2]
