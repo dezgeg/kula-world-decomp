@@ -56,6 +56,10 @@ SVECTOR ZERO_SVECTOR_a3334 = { 0, 0, 0, 0 }; // .sdata
 void ResetCheats(void) {
     int i, j;
 
+#if VER_JP
+    cheatPrevButtons = 0;
+    cheatButtons = 0;
+#endif
     for (i = 0; i < 9; i++) {
         int* p = &cheatState[i];
         for (j = 0; j < 4; j++) {
@@ -73,9 +77,15 @@ void HandleCheats(void) {
     int i;
     int j;
 
+#if VER_JP
+    if (gameState != 1 || isPaused != 1 || levelEndReason != 0 || (gameMode != 0 && (gameMode != 2 || numTimeTrialPlayers != 1))) {
+        cheatPrevButtons = 0;
+        return;
+    }
+#endif
     i = controllerButtons & ~prevControllerButtons;
-    if (i != 0) {
-        *buttonsPtr = i;
+    if (controllerButtons & ~prevControllerButtons) {
+        *buttonsPtr = controllerButtons & ~prevControllerButtons;
         buttonsPtr++;
         if (buttonsPtr >= buttonBuf + 8) {
             buttonsPtr -= 8;
@@ -179,21 +189,39 @@ void HandleCheats(void) {
 #endif
     }
     if (cheatState[6].activated == 1) {
+#if VER_JP
+        cheated = 1;
+        cheatState[6].activated = 0;
+        cheatPendingAction = 5;
+#else
         cheatState[6].activated = 0;
         cheated = 1;
         finalUnlocked = 1;
+#endif
     }
     if (cheatState[7].activated == 1) {
+#if VER_JP
+        cheated = 1;
+        cheatState[7].activated = 0;
+        cheatPendingAction = 6;
+#else
         cheatState[7].activated = 0;
         if (cheatState[7].preventActivation == 0) {
             cheatState[7].preventActivation = 1;
             cheated = 1;
             levelPlayTime[0] -= 30 * FPS;
         }
+#endif
     }
     if (cheatState[8].activated == 1) {
+#if VER_JP
+        cheated = 1;
+        cheatState[8].activated = 0;
+        debugDisableTimer = 1;
+#else
         cheatState[8].activated = 0;
         cheated = 1;
         SetInvulnerable();
+#endif
     }
 }
