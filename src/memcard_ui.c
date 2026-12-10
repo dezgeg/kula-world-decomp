@@ -155,6 +155,9 @@ int LoadSaveMenu(void) {
 
     DrawSync(0);
     VSync(0);
+#if VER_JP
+    PollMemCardStatus(0);
+#endif
 
     InitMemcardUi();
     InitPsxButtonBackgroundSprites(0);
@@ -203,6 +206,7 @@ int LoadSaveMenu(void) {
                 MusicCheckForLoop();
             }
 
+#if !VER_JP
             if (controllerButtons == prevControllerButtons) {
                 autorepeatCounter++;
             } else {
@@ -212,7 +216,7 @@ int LoadSaveMenu(void) {
                 autorepeatCounter -= 5;
                 prevControllerButtons = 0;
             }
-
+#endif
             SetBigGuiSpriteVisible();
             ResetTextVars();
             DrawPsxButtonBackground();
