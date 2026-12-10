@@ -732,8 +732,14 @@ int MainGameLoop(void) {
                 levelTimeLeft > 0 && !isPaused && levelEndReason == 0) {
             if (levelTimeLeft % 100 < FPS) {
                 SndPlaySfx(SFX_HOURGLASS_TICK, 0, &ZERO_SVECTOR_a2f04, 8000 - 10 * (levelTimeLeft - 5 * FPS));
+#if VER_JP
+                VibrateDecay((20 - levelTimeLeft / FPS) * 5);
+#endif
             } else {
                 SndPlaySfx(SFX_HOURGLASS_TICK, 37000, &ZERO_SVECTOR_a2f04, 8000 - 10 * (levelTimeLeft - 5 * FPS));
+#if VER_JP
+                VibrateDecay((20 - levelTimeLeft / FPS) * 5);
+#endif
             }
         }
         prevLevelTimeLeft = levelTimeLeft;

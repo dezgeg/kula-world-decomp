@@ -441,13 +441,21 @@ void ProcessPlayer(void) {
             thePlayer.delayedLevelEndReason = LEVEL_END_EXIT;
             thePlayer.movementInhibitTimer = 25;
             copycatStateVar = 0;
+#if !VER_JP
             curController = (curController + 1) % 2;
+#endif
         }
 
         if (copycatStateVar == 2 && thePlayer.startTurningTo == 0 && thePlayer.howMoving198 == NOT_MOVING) {
             thePlayer.delayedLevelEndReason = LEVEL_END_WRONG_MOVE;
             thePlayer.movementInhibitTimer = 25;
+#if VER_JP
+            SndPlaySfx(0x7a, 0, &ZERO_SVECTOR_a2df4, 7000);
+#endif
             copycatStateVar = 0;
+#if VER_JP
+            Vibrate99(1, 255, FRAMES(5));
+#endif
         }
     }
 
@@ -468,6 +476,11 @@ void ProcessPlayer(void) {
         }
         if (thePlayer.movementInhibitTimer == 0) {
             levelWon[cameraIndex] = thePlayer.delayedLevelEndReason;
+#if VER_JP
+            if (gameMode == 1 && thePlayer.delayedLevelEndReason == LEVEL_END_EXIT) {
+                curController = (curController + 1) % 2;
+            }
+#endif
         }
     }
 
