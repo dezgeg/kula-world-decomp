@@ -983,6 +983,9 @@ void TimeTrialFailedToQualifyScreen(void) {
     for (k = 0; k < 15; k++) {
         time += levelPlaytimesInThisWorld[k];
     }
+    if (VER_JP && time >= 3600) {
+        time = 3599;
+    }
     totalPlayTime[0] = time;
 
     if (totalPlayTime[0] < 1) {

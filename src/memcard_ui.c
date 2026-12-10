@@ -231,7 +231,8 @@ int LoadSaveMenu(void) {
                     if (saveSlot != i) {
                         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a2fac, 8000);
                         DrawSync(0);
-                        InitScoreGraph(RENDERED_PRIMS_BUF, memCardData.saveslots[saveSlot].levelScores, (int*)-1, 150, GetMaxSaveSlotScore(), 16, 135 - 4 * VID_NTSC, 280, 90 - 10 * VID_NTSC, 0);
+                        InitScoreGraph(RENDERED_PRIMS_BUF, memCardData.saveslots[saveSlot].levelScores, (int*)-1, 150, GetMaxSaveSlotScore(), 16,
+                                       VER_EU ? 135 : VER_US ? 131 : 125, 280, 90 - 10 * VID_NTSC, 0);
                     }
                 }
 
