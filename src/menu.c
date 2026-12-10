@@ -836,12 +836,12 @@ void TimeTrialDifficultySelectionMenu(void) {
         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
     }
     DrawWidgets(MENU_SPRITE_DIFFICULTY_SELECT_MENU, cursorPosInMenu[curMenu]);
-    if (TestButton(PAD_TRIANGLE)) {
+    if (TestButton(PAD_CANCEL)) {
         cursorPosInMenu[curMenu] = 0;
         curMenu = 3;
         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
     }
-    if (TestButton(PAD_CROSS)) {
+    if (TestButton(PAD_CONFIRM)) {
         if (cursorPosInMenu[curMenu] < 3) {
             timeTrialDifficulty = 20 - cursorPosInMenu[curMenu] * 10;
             numTimeTrialPlayers = 1;
@@ -902,12 +902,12 @@ void TwoPlayerLevelSelectMenu(void) {
         DrawTextFancyFont(scoreText, 54 + i * 20 + (i / 10) * 12, 178 - 14 * VID_NTSC);
     }
 
-    if (TestButton(PAD_TRIANGLE)) {
+    if (TestButton(PAD_CANCEL)) {
         cursorPosInMenu[curMenu] = 0;
         curMenu = 4;
         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
     }
-    if (TestButton(PAD_CROSS)) {
+    if (TestButton(PAD_CONFIRM)) {
         numTimeTrialPlayers = 2;
         twoPlayerWhichPlayer = 0;
         for (i = 0; i < numTimeTrialPlayers; i++) {
@@ -925,6 +925,9 @@ void TwoPlayerLevelSelectMenu(void) {
         curMenu = 0;
         gameState++;
         startingPlayerForThisLevel = 0;
+#if VER_JP
+        CustomBallMenu();
+#endif
         InitAllDigitSprites();
         curWorld = twoPlayerLevelSelectionCursorPos;
         levelPlayTime[twoPlayerWhichPlayer] = -TIME_TRIAL_PAR_TIMES[twoPlayerLevelSelectionCursorPos * 15 + curLevel] * FPS;
@@ -938,12 +941,12 @@ void TwoPlayerLevelSelectMenu(void) {
 
 void SavePointMenu(void) {
     DrawWidgets(MENU_SPRITE_SAVE_POINT_MENU, cursorPosInMenu[curMenu]);
-    if (TestButton(PAD_CROSS) && MemCardUi() > 0) {
+    if (TestButton(PAD_CONFIRM) && MemCardUi() > 0) {
         savePointMenuConfirmed = 1;
         prevControllerButtons = 0;
-        controllerButtons = controllerButtons | PAD_CROSS;
+        controllerButtons |= PAD_CONFIRM;
     } else {
-        if (TestButton(PAD_TRIANGLE)) {
+        if (TestButton(PAD_CANCEL)) {
             SndPlaySfx(SFX_MENU_SELECTION_2, 37000, &ZERO_SVECTOR_a3340, 8000);
             savePointMenuConfirmed = 1;
         }
@@ -956,12 +959,23 @@ int GetReadyScreen(void) {
     DrawStaticUiSprite(twoPlayerWhichPlayer + 8, 144, 151, 0);
     DrawStaticUiSprite(6, 162, 150, 0);
     DrawWidgets(MENU_SPRITE_GET_READY, 0);
-    if (TestButton(PAD_CROSS)) {
+    if (TestButton(PAD_CONFIRM)) {
         SndPlaySfx(SFX_LEVEL_LOAD, 0, &ZERO_SVECTOR_a3340, 7000);
         return 0;
     }
     return 1;
 }
+
+#if VER_JP
+void UnpauseGame(void) {
+    repeatRateTimer = 0;
+    curMenu = 0;
+    cursorPosInMenu[0] = 0;
+    isPaused = 0;
+    wasPausedPreviousFrame = 0;
+    SndPlaySfx(SFX_MENU_SELECTION_2, 37000, &ZERO_SVECTOR_a3340, 8000);
+}
+#endif
 
 #ifndef SKIP_UNUSED_CODE
 void UnusedInitFailedToQualifyScreen(void) {
@@ -989,7 +1003,7 @@ void TimeTrialFailedToQualifyScreen(void) {
     totalPlayTime[0] = time;
 
     if (totalPlayTime[0] < 1) {
-        if (TestButton(PAD_CROSS)) {
+        if (TestButton(PAD_CONFIRM)) {
             totalPlayTime[0] = 0;
             time = 0;
             for (k = 0; k < 15; k++) {
@@ -1027,7 +1041,7 @@ void TimeTrialFailedToQualifyScreen(void) {
             qualifyScreenCursorX = qualifyScreenCursorX ^ 1;
             SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
         }
-        if (TestButton(PAD_CROSS)) {
+        if (TestButton(PAD_CONFIRM)) {
             levelScoreSummaryConfirmed = 1;
             loadNewWorld = 0;
             curLevel = qualifyScreenCursorX * 8 + qualifyScreenCursorY;

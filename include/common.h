@@ -56,6 +56,13 @@ enum PadButton {
     PAD_CROSS = 0x4000,
     PAD_SQUARE = 0x8000,
 };
+#if VER_JP
+#define PAD_CONFIRM PAD_CIRCLE
+#define PAD_CANCEL PAD_CROSS
+#else
+#define PAD_CONFIRM PAD_CROSS
+#define PAD_CANCEL PAD_TRIANGLE
+#endif
 
 typedef enum SoundEffect {
     SFX_NONE = -1,
