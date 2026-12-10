@@ -287,6 +287,10 @@ void ResetCopycatMode(int param_1) {
 void LevelInit(void) {
     int i, j;
 
+#if VER_JP
+    suppressPadUp = 0;
+#endif
+
     if (gameMode == 1) {
         thePlayer.movementInhibitTimer = 10;
         copycatNewOrCopyMoves = 0;
@@ -298,6 +302,11 @@ void LevelInit(void) {
         unusedNumCopycatRounds++;
     }
 
+#if VER_JP
+    thePlayer.startTurningLeftNextFrame = 0;
+    thePlayer.startTurningRightNextFrame = 0;
+    anyButtonPressed = 0;
+#endif
     fireSoundTimer = 0;
     numKeysRemaining = 0;
     levelEndReason = 0;
@@ -347,9 +356,13 @@ void LevelInit(void) {
 
     pauseForStartPress = 0;
     if (entityData[numEntities * 128] == 666) {
-        levelTimeLeft = entityData[numEntities * 128 + 6] * 50;
+        levelTimeLeft = entityData[numEntities * 128 + 6] * (VER_JP ? 60 : 50);
     } else {
-        levelTimeLeft = 4950;
+        levelTimeLeft = VER_JP ? 119 * FPS : 99 * 50;
+    }
+
+    if (VER_JP && levelTimeLeft == 99 * FPS) {
+        levelTimeLeft = 119 * FPS;
     }
 
     CreateItemsFromLevelData();
