@@ -90,9 +90,17 @@ void HandleCheats(void) {
         return;
     }
 #endif
+
+#if VER_JP
+    cheatPrevButtons = cheatButtons;
+    cheatButtons = GetControllerButtons(0);
+    if ((cheatPrevButtons ^ cheatButtons) & cheatButtons) {
+        *buttonsPtr = (cheatPrevButtons ^ cheatButtons) & cheatButtons;
+#else
     i = controllerButtons & ~prevControllerButtons;
     if (controllerButtons & ~prevControllerButtons) {
         *buttonsPtr = controllerButtons & ~prevControllerButtons;
+#endif
         buttonsPtr++;
         if (buttonsPtr >= buttonBuf + 8) {
             buttonsPtr -= 8;
