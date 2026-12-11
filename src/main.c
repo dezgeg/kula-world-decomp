@@ -24,8 +24,12 @@ extern void DrawLevelScoreSummary(void);
 extern void DrawTextCrappyFont(char* str);
 extern void HandleCheats(void);
 extern void HighScoreUi(int unk);
+extern void CustomBallReset(void);
+extern void SndInitSpu(void);
 extern void InitAllDigitSprites(void);
 extern void InitCopycatUiTextures(void);
+extern void InitJpUiLabels(void);
+extern void InitJpDemoHints(void);
 extern void InitFont(void);
 extern void InitHighscores(void);
 extern void InitParticles(void);
@@ -79,6 +83,15 @@ extern void UpdateVibration(void);
 extern void VariousInit(void);
 extern void WaitForVBlank(void);
 extern void WriteToDevkit(int param_1);
+extern void CreditsLoop(void);
+extern void CustomBallMenu(void);
+extern void DrawJpLabelBackground(int, int);
+extern void DrawCopycatMoveCounter(void);
+extern void UnpauseGame(void);
+extern int CheckBeatParScore(void);
+extern void VibrateDecay(int);
+extern void DrawJpUiLabels(int, int);
+extern void DrawJpDemoHints(void);
 
 extern FramebufferFetch framebufferFetches[16];
 extern int cheated;
@@ -180,6 +193,9 @@ int devkitAltBoot = 0;
 int gotSioData = 0;
 int prevLevelTimeLeft = 0;
 int numKeysRemaining = 0;
+#if VER_JP
+int isLessonMode = 0;
+#endif
 int overallLevel = 0;
 int highestLevelReached = 30;
 int curLevel = 0;
@@ -429,6 +445,32 @@ void main(void) {
     } while (1);
 }
 
+#if VER_JP
+void InitCopycatMatch(void) {
+    int i;
+
+    for (i = 0; i < 20; i++) {
+        visitedWorlds[i] = 0;
+        visitedLevels[i] = 0;
+    }
+    curWorld = unusedFrameCounter % (highestLevelReached / 15);
+    curLevel = unusedFrameCounter % 10;
+}
+
+int HasCopycatPlayedMinRounds(void) {
+    int count = 0;
+    int i;
+
+    for (i = 0; i < 10; i++) {
+        if (visitedLevels[i] == 1) {
+            count++;
+        }
+    }
+
+    return count >= 3;
+}
+#endif
+
 // XXX: must be here to match
 int vsyncCounter = 0;
 #if VER_EU
@@ -546,6 +588,17 @@ int MainGameLoop(void) {
         } else {
             WaitForVBlank();
         }
+#if VER_JP
+        if (playCredits == 1) {
+            unlockedBallCount = curWorld + 1;
+            if (unlockedBallCount >= 11 || isFinal == 1) {
+                unlockedBallCount = 10;
+            }
+            CustomBallMenu();
+            creditsPlayed = 1;
+            playCredits = 0;
+        }
+#endif
 #if !VER_EU
         whichDrawDispEnv ^= 1;
         PutDrawAndDispEnvs();

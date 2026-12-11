@@ -238,13 +238,19 @@ int GetControllerStatus(int slot) {
 }
 
 #ifndef SKIP_UNUSED_CODE
+#if !VER_JP
 int Return1(void) {
     return 1;
 }
+#endif
 
 void VibrateDirectlyToBuf(int value) {
     if (vibrationEnabled) {
+#if VER_JP
+        vibrationDirectSmallMotor = value;
+#else
         vibrationBuf[latestControllerSlotPolled][0] = value;
+#endif
     }
 }
 #endif
@@ -276,8 +282,13 @@ void Vibrate99(int magnitude1, int magnitude2, int count) {
     if (vibrationEnabled) {
         vibrationMode = 99;
         vibrationCounter = count;
+#if VER_JP
+        vibrationSmallMotor = magnitude1;
+        vibrationLargeMotor = magnitude2;
+#else
         vibrationBuf[latestControllerSlotPolled][0] = magnitude1;
         vibrationBuf[latestControllerSlotPolled][1] = magnitude2;
+#endif
     }
 }
 

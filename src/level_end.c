@@ -420,5 +420,8 @@ void DrawLevelScoreSummary(void) {
     if (idleTimer > 10 * FPS && isDemoMode == 1) {
         idleTimer = 0;
         levelScoreSummaryConfirmed = 1;
+#if VER_JP
+        QuitToMainMenu();
+#endif
     }
 }

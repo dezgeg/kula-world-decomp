@@ -836,6 +836,7 @@ void HandlePlayerButtons(Player* player) {
             player->debugCameraMode = (player->debugCameraMode + 1) % 2;
         }
 #endif
+
         player->debugCamY = 0;
         player->debugCamX = 0;
         if (controllerButtons & PAD_D)

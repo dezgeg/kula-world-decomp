@@ -61,10 +61,17 @@ void ResetCheats(void) {
     cheatButtons = 0;
 #endif
     for (i = 0; i < 9; i++) {
+        // FIXME find unified solution
+#if VER_JP
+        for (j = 0; j < 4; j++) {
+            ((int*)&cheatState[i])[j] = 0;
+        }
+#else
         int* p = &cheatState[i];
         for (j = 0; j < 4; j++) {
             p[j] = 0;
         }
+#endif
     }
     for (i = 0; i < 8; i++) {
         buttonBuf[i] = 0;

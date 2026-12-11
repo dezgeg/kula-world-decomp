@@ -229,7 +229,16 @@ int LoadSaveSlot(int slot) {
         savedFruitsCollectedBitmask = memCardData.saveslots[slot].fruitBitmask;
         numFruits = memCardData.saveslots[slot].fruits;
         isFinal = memCardData.saveslots[slot].isFinal;
+#if VER_JP
+        selectedBallIndex = memCardData.saveslots[slot].selectedBallIndex;
+        unlockedBallCount = memCardData.saveslots[slot].unlockedBallCount;
+        CustomBallLoadSavedColors(memCardData.saveslots[slot].customBallColors);
+#endif
         fruitsCollectedBitmask = savedFruitsCollectedBitmask;
+#if VER_JP
+        finalUnlocked = memCardData.saveslots[slot].finalUnlocked;
+        highestLevelReached = memCardData.saveslots[slot].highestLevelReached;
+#endif
     }
     return 1;
 }
