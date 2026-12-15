@@ -389,8 +389,10 @@ void main(void) {
         if (curLevel < 0) {
             curLevel = 0;
         }
-        if (gotSioData != 0) {
-            if (gotSioData == 1) {
+        switch (gotSioData) {
+            case 0: break;
+#if !VER_JP
+            case 1:
                 levelLoadZlibStream.avail_in = byteCountToReceiveFromSio;
                 levelLoadZlibStream.next_in = SIO_DATA_BUF;
                 levelLoadZlibStream.avail_out = 0x60000;
@@ -401,9 +403,11 @@ void main(void) {
                 if (inflateRetCode1 < 0 || inflateRetCode2 < 0 || inflateRetCode3 < 0) {
                     gotSioData = 0;
                 }
-            } else {
+                break;
+#endif
+            default:
                 memcpy(LEVEL_DATA_BUF, 0x650000, 0x66b000 - 0x650000);
-            }
+                break;
         }
         if (gotSioData == 0) {
             levelLoadZlibStream.avail_in = *(uint*)((char*)LEVEL_PAK_BUF + 8 + curLevel * 8);
