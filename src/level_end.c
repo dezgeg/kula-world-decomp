@@ -237,7 +237,12 @@ void DrawLevelScoreSummary(void) {
         DrawTextFancyFont(scoreText, 266, SCREEN_HEIGHT / 2 + 75);
         DrawStaticUiSprite(2, 64, SCREEN_HEIGHT / 2 + 75, 0);
         DrawStaticUiSprite(5, 102, SCREEN_HEIGHT / 2 + 75, 0);
-        if (controllerButtons & PAD_CROSS) {
+#if VER_JP
+        if (levelEndReason > 0 && specialLevelType == 0 && isLessonMode == 0) {
+            DrawStageBanner();
+        }
+#endif
+        if (controllerButtons & PAD_CONFIRM) {
             FullyFinishLevelEndScreenFades();
             if (levelScoreSummaryScoreTicker > 0) {
                 levelScoreSummaryScoreTicker = 0;
@@ -275,6 +280,11 @@ void DrawLevelScoreSummary(void) {
             TimeTrialFailedToQualifyScreen();
             return;
         }
+#if VER_JP
+        if (levelEndReason > 0) {
+            DrawStageBanner();
+        }
+#endif
         if (levelScoreSummaryScoreTicker > 0) {
             levelScoreSummaryScoreTicker--;
             newScore++;
@@ -349,13 +359,21 @@ void DrawLevelScoreSummary(void) {
                 DrawTextFancyFont("1\n", 201, SCREEN_HEIGHT / 2 + 12);
                 DrawStaticUiSprite(14, 217, SCREEN_HEIGHT / 2 + 12, 0);
                 DrawTextFancyFont("2\n", 284, SCREEN_HEIGHT / 2 + 12);
+#if VER_JP
+                DrawStaticUiSprite(21, 42, 150, 0);
+#else
                 DrawStaticUiSprite(4, 42, SCREEN_HEIGHT / 2 + 30, 0);
                 DrawStaticUiSprite(1, 72, SCREEN_HEIGHT / 2 + 30, 0);
                 DrawStaticUiSprite(3, 42, SCREEN_HEIGHT / 2 + 48, 0);
                 DrawStaticUiSprite(1, 85, SCREEN_HEIGHT / 2 + 48, 0);
+#endif
 #if VER_US
                 DrawStaticUiSprite(2, 42, 195, 0);
                 DrawStaticUiSprite(1, 80, 195, 0);
+                DrawStaticUiSprite(0, 30, 185, 15);
+#elif VER_JP
+                DrawStaticUiSprite(20, 42, 168, 0);
+                DrawStaticUiSprite(16, 42, 195, 0);
                 DrawStaticUiSprite(0, 30, 185, 15);
 #else
                 DrawStaticUiSprite(0, 30, 193, 15);
@@ -364,7 +382,7 @@ void DrawLevelScoreSummary(void) {
 #endif
             } else {
                 for (i = 0; i < 2; i++) {
-                    DrawStaticUiSprite(0xe, 0x49 + i * 0x67, 0xa0, 0);
+                    DrawStaticUiSprite(14, 0x49 + i * 0x67, 0xa0, 0);
                     sprintf(scoreText, S_FMTd_4, i);
                     if (i == 0) {
                         DrawTextFancyFont("1\n", 0x8c, 0xa0);
@@ -390,7 +408,7 @@ void DrawLevelScoreSummary(void) {
                 DrawStaticUiSprite(6, 124, 225 - 12 * VID_NTSC, 0);
             }
         }
-        if (controllerButtons & PAD_CROSS) {
+        if (controllerButtons & PAD_CONFIRM) {
             FullyFinishLevelEndScreenFades();
             if (levelScoreSummaryScoreTicker != 0) {
                 newScore += levelScoreSummaryScoreTicker;
@@ -398,7 +416,7 @@ void DrawLevelScoreSummary(void) {
                 levelScoreSummaryScoreTicker = 0;
                 prevControllerButtons = 0xffffffff;
             } else {
-                if (TestButton(PAD_CROSS)) {
+                if (TestButton(PAD_CONFIRM)) {
                     if (numTimeTrialPlayers == 2 && curLevel == 14 && levelHasBeenCompletedByPlayer[0] == 1 && levelHasBeenCompletedByPlayer[1] == 1) {
                         QuitToMainMenu();
                     }
