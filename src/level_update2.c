@@ -557,7 +557,9 @@ void ProcessPlayer(void) {
     CalcWhatPlayerIsStandingOn(&thePlayer);
     UpdateSubpixelPositions(&thePlayer);
 
-    if ((uint)((ushort)thePlayer.subpixelPositionOnCube.vz - 156) > 200 || (uint)((ushort)thePlayer.subpixelPositionOnCube.vx - 156) > 200) {
+    if ((u16)(thePlayer.subpixelPositionOnCube.vz - 156) > 200 ||
+        thePlayer.subpixelPositionOnCube.vx >= 357 ||
+        thePlayer.subpixelPositionOnCube.vx < 156) {
         thePlayer.alreadyProcessedEntityAction = 0;
     }
 
