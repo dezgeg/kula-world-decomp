@@ -307,6 +307,8 @@ void main(void) {
     ClearScreen();
     ShowEndingFmv(2);
     CdInit();
+#elif VER_JP
+    SndInitSpu();
 #endif
     /* sfx */
     curFileLength = ReadDataFile(curWorld, 1, FILE_BUF);
@@ -323,6 +325,10 @@ void main(void) {
     InitVariousUiSpriteTemplates();
     InitHighscores();
     InitCopycatUiTextures();
+#if VER_JP
+    InitJpUiLabels();
+    InitJpDemoHints();
+#endif
     InitSpinningSelectionSprites();
     fruitsCollectedBitmask = 0;
     savedFruitsCollectedBitmask = 0;
@@ -360,13 +366,22 @@ void main(void) {
             }
             /* .tgi */
             curFileLength = ReadDataFile(curWorld, 0, TGI_FILE_BUF);
+#if VER_JP
+            for (i = 0; i < 20; i++) {
+                isFruitCollectedPerLevel[i] = 0;
+            }
+#endif
             if (displayModeHasBeenSet == 0) {
                 displayWidth = 320;
                 displayHeight = SCREEN_HEIGHT;
+#if !VER_JP
                 SetupDisplay(1, 0, 0, 0, 0, 0);
+#endif
                 displayModeHasBeenSet = 1;
+#if !VER_JP
                 VSync(0);
                 VSync(0);
+#endif
             }
             ParseTGI(TGI_FILE_BUF);
             loadingIsComplete = 888;
