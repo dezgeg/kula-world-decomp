@@ -433,11 +433,16 @@ void main(void) {
         }
         mainGameLoopRetVal = MainGameLoop();
         SndMuteAllVoices();
+#if !VER_JP
         drawCopyright = 0;
+#endif
         DrawSync(0);
         VSync(0);
 #if !VER_EU
         if (gameState == 4) {
+#if VER_JP
+            CustomBallReset();
+#endif
             gameState = 0;
             gameMode = 0;
         }
