@@ -313,6 +313,7 @@ void DrawLevelScoreSummary(void) {
             DrawStaticUiSprite(1, 96, 158, 0);
             DrawTextFancyFont(buf, 254, 176);
 #endif
+#if !VER_JP
             if (levelEndReason > 0) {
                 DrawStaticUiSprite(3, 64, SCREEN_HEIGHT / 2 + 48, 0);
                 DrawStaticUiSprite(1, 107, SCREEN_HEIGHT / 2 + 48, 0);
@@ -322,6 +323,7 @@ void DrawLevelScoreSummary(void) {
             DrawStaticUiSprite(0, 54, SCREEN_HEIGHT / 2 + 65, 12);
             DrawStaticUiSprite(2, 64, SCREEN_HEIGHT / 2 + 75, 0);
             DrawStaticUiSprite(1, 102, SCREEN_HEIGHT / 2 + 75, 0);
+#endif
             FormatTime(newScore, buf, 1);
             DrawTextFancyFont(buf, 254, SCREEN_HEIGHT / 2 + 75);
         }

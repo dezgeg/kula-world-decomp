@@ -17,6 +17,7 @@
 #define NUM_TEXT_SPRITES (!VER_EU ? 42 : 40)
 #define NUM_TEXTURES (VER_JP ? 181 : !VER_EU ? 180 : 150)
 #define NUM_SPECULAR_PRIMS (!VER_EU ? 10 : 16)
+#define NUM_DEMOS (VER_JP ? 4 : 3)
 
 typedef char undefined;
 

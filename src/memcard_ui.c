@@ -175,7 +175,7 @@ int LoadSaveMenu(void) {
 
     InitScoreGraph(RENDERED_PRIMS_BUF, memCardData.saveslots[saveSlot].levelScores, (int*)-1, 150, GetMaxSaveSlotScore(), 16, 135 - 4 * VID_NTSC, 280, 90 - 10 * VID_NTSC, 0);
 
-    if (!TestButton(PAD_TRIANGLE)) {
+    if (!TestButton(PAD_CANCEL)) {
         do {
             DrawSync(0);
             VSync(0);
@@ -222,6 +222,13 @@ int LoadSaveMenu(void) {
             DrawPsxButtonBackground();
 
             if (memCardDataValid == 1) {
+#if VER_JP
+                j = PollMemCardStatus(1);
+                if (j != 0 && j != -1) {
+                    memCardDataValid = 0;
+                    mcResult = 668;
+                }
+#endif
                 if (TestButton(PAD_R)) {
                     i = saveSlot;
                     do {
@@ -289,7 +296,7 @@ int LoadSaveMenu(void) {
                     DrawStaticUiSprite(10, 100, 108, 0);
                 }
 #if VER_US
-                if (TestButton(PAD_CROSS)) {
+                if (TestButton(PAD_CONFIRM)) {
                     SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a2fac, 8000);
                     ShowMemCardFullScreenText("LOADING GAME\n\nDO NOT REMOVE MEMORY CARD\n");
                     if (LoadSaveSlot(saveSlot) == 1) {
@@ -298,6 +305,11 @@ int LoadSaveMenu(void) {
                 }
 #endif
             } else {
+#if VER_JP
+                if (GetControllerStatus(0) == 0 && GetControllerStatus(1) == 0) {
+                    DrawJpUiLabels(1, 60);
+                }
+#endif
                 ResetTextRenderState();
                 SetTextParams(displayWidth / 2, 100, 1, 128, 128, 128);
                 switch (mcResult) {

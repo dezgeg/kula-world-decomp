@@ -128,7 +128,10 @@ extern int sioCheatActivated;
 extern int specialLevelType;
 extern int timeTrialAtEndOfWorld;
 extern int TIME_TRIAL_PAR_TIMES[150];
+extern int LEVEL_PAR_SCORES[150];
 extern int unkUnused[];
+extern short visitedLevels[20];
+extern short visitedWorlds[20];
 extern int wasPausedPreviousFrame;
 extern DR_MOVE drMovePackets[2][16];
 extern PrimList primLists[2];
@@ -344,7 +347,7 @@ void main(void) {
     do {
         if (isDemoMode == 1) {
 #if !VER_EU
-            demoIndex = (demoIndex + 1) % 3;
+            demoIndex = (demoIndex + 1) % NUM_DEMOS;
 #endif
             curLevel = DEMO_LEVELS[demoIndex] % 15;
             if (curWorld != DEMO_LEVELS[demoIndex] / 15) {
@@ -436,7 +439,11 @@ void main(void) {
         if (specialLevelType != 0) {
             SwitchFromBonusToNormalMusic();
         }
+#if VER_JP
+        ParseLevelDataFromTgi(0);
+#else
         ParseLevelDataFromTgi();
+#endif
         LevelInit();
         if (gameMode == 1 && mainGameLoopRetVal < 1) {
             copycatModeStartingPlayer ^= 1;
@@ -511,7 +518,7 @@ int MainGameLoop(void) {
     int k;
     int temp;
     int controllerStatuses[2];
-#if !VER_US
+#if VER_EU
     int pad[16];
 #endif
     RECT rect;
@@ -519,8 +526,8 @@ int MainGameLoop(void) {
     int end;
 
     inGetReadyScreen = 0;
-    end = 0;
     InitAllDigitSprites();
+    end = 0;
     if (curWorld2 * 15 + curLevel > highestLevelReached && curLevel < 15) {
         highestLevelReached = curWorld2 * 15 + curLevel;
     }

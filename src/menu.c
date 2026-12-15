@@ -783,12 +783,12 @@ void TwoPlayerMenu(void) {
         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
     }
     DrawWidgets(MENU_SPRITE_TWO_PLAYER_MENU, cursorPosInMenu[curMenu]);
-    if (TestButton(PAD_TRIANGLE)) {
+    if (TestButton(PAD_CANCEL)) {
         cursorPosInMenu[curMenu] = 0;
         curMenu = 0;
         SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
     }
-    if (TestButton(PAD_CROSS)) {
+    if (TestButton(PAD_CONFIRM)) {
         switch (cursorPosInMenu[curMenu]) {
             case 0:
                 for (i = 0; i < 2; i++) {
@@ -798,17 +798,27 @@ void TwoPlayerMenu(void) {
                 gameMode = 1;
                 screenOffsetY = displayHeight;
                 numCameras = 1;
+#if VER_JP
+                isLessonMode = 0;
+#endif
                 copycatModeStartingPlayer = 1;
                 isPaused = 0;
                 gameState++;
                 cursorPosInMenu[curMenu] = 0;
                 cursorPosInMenu[0] = 0;
                 curMenu = 0;
+#if VER_JP
+                CustomBallMenu();
+                InitCopycatMatch();
+#endif
                 InitAllDigitSprites();
                 loadNewWorld = 1;
                 break;
             case 1:
                 twoPlayerLevelSelectionCursorPos = 0;
+#if VER_JP
+                isLessonMode = 0;
+#endif
                 curMenu = 6;
                 SndPlaySfx(SFX_MENU_SELECTION_2, 0, &ZERO_SVECTOR_a3340, 8000);
                 break;
@@ -1061,7 +1071,7 @@ void TimeTrialFailedToQualifyScreen(void) {
     }
 
     FormatTime(time, buf, 1);
-    DrawStaticUiSprite(0, 170, 210 - 2 * VID_NTSC, 7);
-    DrawStaticUiSprite(16, 175, 220 - 2 * VID_NTSC, 0);
-    DrawTextFancyFont(buf, 290, 220 - 2 * VID_NTSC);
+    DrawStaticUiSprite(0, 170, VER_JP ? 189 : VER_US ?  208 : 210, 7);
+    DrawStaticUiSprite(16, 175, VER_JP ? 198 : VER_US ? 218 : 220, 0);
+    DrawTextFancyFont(buf, 290, VER_JP ? 198 : VER_US ? 218 : 220);
 }

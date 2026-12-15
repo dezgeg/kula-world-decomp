@@ -189,6 +189,7 @@ int LoadSaveSlot(int slot) {
         return 0;
     }
 
+#if !VER_JP
     LoadHighscoresFromMemcardData();
     if (memCardData.arcadeModeDone == 1) {
         finalUnlocked = memCardData.arcadeModeDone;
@@ -196,6 +197,21 @@ int LoadSaveSlot(int slot) {
     if (memCardData.highestLevelReached > highestLevelReached) {
         highestLevelReached = memCardData.highestLevelReached;
     }
+#endif
+#if VER_JP
+    switch (MemCardSync(0, &mcCmd, &tempMcResult)) {
+    case -1:
+        MemCardAccept(0);
+    case 0:
+        MemCardSync(0, &mcCmd, &tempMcResult);
+        break;
+    }
+
+    if (mcResult != 0) {
+        memCardDataValid = 0;
+        return 0;
+    }
+#endif
     if (slot >= 0 && slot < 4) {
 #if !VER_JP
         musicVolume = memCardData.musicVolume;

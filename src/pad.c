@@ -314,6 +314,12 @@ void UpdateVibration(void) {
         vibrationBuf[latestControllerSlotPolled][1] = 0;
         return;
     }
+
+#if VER_JP
+    smallMotor = vibrationDirectSmallMotor;
+    largeMotor = 0;
+#endif
+
     switch (vibrationMode) {
         case 98:
             if (*vibrationSeqPtr != 0xff) {
