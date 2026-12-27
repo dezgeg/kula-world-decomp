@@ -115,6 +115,14 @@ rom:0x11770 reloc:MIPS_NONE symbol:null
 rom:0x289D4 reloc:MIPS_HI16 symbol:KEY_SPRITE_POSITIONS addend:-0x20
 rom:0x289D8 reloc:MIPS_LO16 symbol:KEY_SPRITE_POSITIONS addend:-0x20
 rom:0x304E8 reloc:MIPS_NONE symbol:null
+rom:0x4164C reloc:MIPS_HI16 symbol:lightEffects addend:0x400
+rom:0x41650 reloc:MIPS_LO16 symbol:lightEffects addend:0x400
+rom:0x417AC reloc:MIPS_HI16 symbol:lightEffects addend:0x400
+rom:0x417B0 reloc:MIPS_LO16 symbol:lightEffects addend:0x400
+rom:0x41840 reloc:MIPS_HI16 symbol:lightEffects addend:0x400
+rom:0x41844 reloc:MIPS_LO16 symbol:lightEffects addend:0x400
+rom:0x43680 reloc:MIPS_HI16 symbol:unkOtag addend:-0x100
+rom:0x43684 reloc:MIPS_LO16 symbol:unkOtag addend:-0x100
 rom:0x59768 reloc:MIPS_NONE symbol:null
 rom:0x5976C reloc:MIPS_NONE symbol:null
 rom:0x59794 reloc:MIPS_NONE symbol:null
